@@ -21,7 +21,7 @@ public sealed class ActionCommand : AsyncCommand<ActionCommand.Settings>
         public bool Yes { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var (resource, action) = context.Data as ActionData
             ?? throw new InvalidOperationException("Command registered without its action.");

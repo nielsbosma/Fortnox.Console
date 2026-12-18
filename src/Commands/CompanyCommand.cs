@@ -5,7 +5,7 @@ namespace Fortnox.Console.Commands;
 
 public sealed class CompanyCommand : AsyncCommand<ApiSettings>
 {
-    public override async Task<int> ExecuteAsync(CommandContext context, ApiSettings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, ApiSettings settings, CancellationToken cancellationToken)
     {
         var client = settings.CreateClient();
         using var result = await client.GetAsync("companyinformation");

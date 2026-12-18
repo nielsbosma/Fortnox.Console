@@ -17,7 +17,7 @@ public sealed class DeleteCommand : AsyncCommand<DeleteCommand.Settings>
         public bool Yes { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var resource = ResourceCommand.ResourceOf(context);
         ResourcePath.RequireYes(settings.Yes, $"Deleting {resource.Singular} {settings.Id}");

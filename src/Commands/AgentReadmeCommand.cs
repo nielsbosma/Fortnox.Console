@@ -13,7 +13,7 @@ public sealed class AgentReadmeCommand : Command<AgentReadmeCommand.Settings>
 {
     public sealed class Settings : LocalSettings;
 
-    public override int Execute(CommandContext context, Settings settings)
+    public override int Execute(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         settings.ApplyOutputMode();
 
