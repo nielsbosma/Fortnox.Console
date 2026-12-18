@@ -29,7 +29,7 @@ public sealed class ApiCommand : AsyncCommand<ApiCommand.Settings>
         public bool Yes { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var method = context.Data as HttpMethod ?? HttpMethod.Get;
 

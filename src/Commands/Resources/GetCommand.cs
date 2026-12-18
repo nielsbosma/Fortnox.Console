@@ -17,7 +17,7 @@ public sealed class GetCommand : AsyncCommand<GetCommand.Settings>
         public string[]? Query { get; init; }
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         var resource = ResourceCommand.ResourceOf(context);
         var client = settings.CreateClient();
